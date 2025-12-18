@@ -1,0 +1,28 @@
+---
+import { getCollection } from "astro:content";
+import { getPostsByTag } from "@src/Post";
+import * as Tag from "@src/Tag";
+import BlogPosts from "@components/BlogPosts.astro";
+import Layout from "@layouts/Layout.astro";
+
+export async function getStaticPaths() {
+  const allTags = await getCollection(Tag.key);
+  return await Promise.all(
+    allTags.map(async (tag) => {
+      const posts = await getPostsByTag(tag);
+      return {
+        params: { tag: tag.id },
+        props: { posts, tag },
+      };
+    })
+  );
+}
+
+const { posts, tag } = Astro.props;
+---
+
+<Layout pageTitle={tag.data.name}>
+  <BlogPosts posts={posts}>
+    <div class="selectbanner tag-filter">Tag: {tag.data.name}</div>
+  </BlogPosts>
+</Layout>

@@ -1,0 +1,14 @@
+---
+import { getAllPosts } from "@src/Post";
+import Layout from "@layouts/Layout.astro";
+import BlogPosts from "@components/BlogPosts.astro";
+
+const allPosts = await getAllPosts();
+
+const pageTitle = "News";
+const description =  "Read the news";
+---
+
+<Layout pageTitle={pageTitle} description={description}>
+  <BlogPosts posts={allPosts} />
+</Layout>

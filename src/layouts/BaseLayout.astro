@@ -1,0 +1,44 @@
+---
+export interface Props {
+  pageTitle: string;
+  description?: string;
+  canonicalUrl?: string;
+}
+
+const defaultDescription =
+  "This is a test site";
+const { pageTitle, canonicalUrl } = Astro.props;
+const description = Astro.props.description ?? defaultDescription;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link
+      rel="canonical"
+      href={new URL(canonicalUrl || Astro.url, Astro.site)}
+    />
+    <link rel="SHORTCUT ICON" href="/favicon.ico" type="image/x-icon" />
+
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:url" content={Astro.url} />
+    <meta property="og:description" content={description} />
+
+    <meta
+      id="MetaDescription"
+      name="description"
+      content={description ?? defaultDescription}
+    />
+    <meta id="MetaRobots" name="robots" content="INDEX, FOLLOW" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{pageTitle}</title>
+  </head>
+  <body>
+      <main class="site--main">
+          <slot />
+      </main>
+  </body>
+</html>

@@ -1,0 +1,36 @@
+---
+import { getCollection } from "astro:content";
+import { getPostsByCategory } from "@src/Post";
+import * as Category from "@src/Category";
+import BlogPosts from "@components/BlogPosts.astro";
+import Layout from "@layouts/Layout.astro";
+
+export async function getStaticPaths() {
+  const categories = await getCollection(Category.key);
+  return await Promise.all(
+    categories.map(async (category) => {
+      const posts = await getPostsByCategory(category);
+      return {
+        params: { category: category.id },
+        props: { posts, category },
+      };
+    })
+  );
+}
+
+const { posts, category } = Astro.props;
+---
+
+<Layout pageTitle={category.data.name}>
+  <BlogPosts posts={posts}>
+    <div class="selectbanner tag-filter">Category: {category.data.name}</div>
+  </BlogPosts>
+</Layout>
+
+<style>
+  @media screen and (min-width: 900px) {
+    .tag-filter {
+      margin: 0 6rem;
+    }
+  }
+</style>

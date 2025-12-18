@@ -1,0 +1,31 @@
+---
+import { getCollection } from "astro:content";
+import { getPostsByAuthor } from "@src/Post";
+import * as Author from "@src/Author";
+import BlogPosts from "@components/BlogPosts.astro";
+import Layout from "@layouts/Layout.astro";
+
+export async function getStaticPaths() {
+  const legacyAuthors = await getCollection(
+    Author.key,
+    (author) => author.data.legacyId !== undefined
+  );
+  return await Promise.all(
+    legacyAuthors.map(async (author) => {
+      const posts = await getPostsByAuthor(author);
+      return {
+        params: { legacyId: author.data.legacyId, slug: author.id },
+        props: { posts, author },
+      };
+    })
+  );
+}
+
+const { posts, author } = Astro.props;
+---
+
+<Layout pageTitle={author.data.name} canonicalUrl={Author.url(author)}>
+  <BlogPosts posts={posts}>
+    <div class="selectbanner tag-filter">author: {author.data.name}</div>
+  </BlogPosts>
+</Layout>

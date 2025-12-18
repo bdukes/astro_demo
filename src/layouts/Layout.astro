@@ -1,0 +1,12 @@
+---
+import type { Props as BaseProps } from "@layouts/BaseLayout.astro";
+import BaseLayout from "@layouts/BaseLayout.astro";
+
+export type Props = BaseProps;
+
+const props = Astro.props;
+---
+
+<BaseLayout {...props}>
+  <slot />
+</BaseLayout>

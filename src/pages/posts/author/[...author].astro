@@ -1,0 +1,28 @@
+---
+import { getCollection } from "astro:content";
+import { getPostsByAuthor } from "@src/Post";
+import * as Author from "@src/Author";
+import BlogPosts from "@components/BlogPosts.astro";
+import Layout from "@layouts/Layout.astro";
+
+export async function getStaticPaths() {
+  const allAuthors = await getCollection(Author.key);
+  return await Promise.all(
+    allAuthors.map(async (author) => {
+      const posts = await getPostsByAuthor(author);
+      return {
+        params: { author: author.id },
+        props: { posts, author },
+      };
+    })
+  );
+}
+
+const { posts, author } = Astro.props;
+---
+
+<Layout pageTitle={author.data.name}>
+  <BlogPosts posts={posts}>
+    <div class="selectbanner author-filter">author: {author.data.name}</div>
+  </BlogPosts>
+</Layout>

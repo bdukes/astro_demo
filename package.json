@@ -1,0 +1,32 @@
+{
+  "name": "astro-editor-demo",
+  "type": "module",
+  "private": true,
+  "version": "2025.1.0",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "pnpm run check && astro build",
+    "preview": "pnpm run build && wrangler dev",
+    "astro": "astro",
+    "check": "astro check --minimumFailingSeverity=warning"
+  },
+  "dependencies": {
+    "@astrojs/check": "^0.9.6",
+    "@astrojs/mdx": "^4.3.13",
+    "@astrojs/rss": "^4.0.14",
+    "@astrojs/sitemap": "^3.6.0",
+    "astro": "^5.16.5",
+    "csv-parse": "^6.1.0",
+    "less": "^4.4.2",
+    "sharp": "^0.34.5",
+    "typescript": "^5.9.3",
+    "unist-util-visit": "^5.0.0"
+  },
+  "packageManager": "pnpm@10.25.0+sha512.5e82639027af37cf832061bcc6d639c219634488e0f2baebe785028a793de7b525ffcd3f7ff574f5e9860654e098fe852ba8ac5dd5cefe1767d23a020a92f501",
+  "devDependencies": {
+    "@types/node": "^24.10.2",
+    "prettier": "^3.7.4",
+    "prettier-plugin-astro": "^0.14.1",
+    "wrangler": "^4.53.0"
+  }
+}

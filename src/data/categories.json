@@ -1,0 +1,11 @@
+[
+  {
+    "legacyId": 186,
+    "slug": "old-category",
+    "name": "Old Category"
+  },
+  {
+    "slug": "new-category",
+    "name": "New Category"
+  }
+]

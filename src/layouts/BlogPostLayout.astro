@@ -1,0 +1,70 @@
+---
+import { getEntry, getEntries, render } from "astro:content";
+import * as Post from "@src/Post";
+import * as Category from "@src/Category";
+import * as Author from "@src/Author";
+import * as Tag from "@src/Tag";
+import Layout from "@layouts/Layout.astro";
+
+export interface Props {
+  post: Post.Post;
+}
+const { post } = Astro.props;
+const frontmatter = post.data;
+const authors = await Promise.all(
+  frontmatter.authors.map((author) => getEntry(author))
+);
+const category = frontmatter.category && (await getEntry(frontmatter.category));
+const tags = await getEntries(frontmatter.tags);
+const { remarkPluginFrontmatter } = await render(post);
+---
+
+<Layout
+  pageTitle={frontmatter.title}
+  description={frontmatter.description ?? remarkPluginFrontmatter.description}
+  canonicalUrl={Post.url(post)}
+>
+
+        <header>
+          {
+            category && (
+                <a class="category-item" href={Category.url(category)}>
+                  {category.data.name}
+                </a>
+            )
+          }
+          <h1>{frontmatter.title}</h1>
+          {frontmatter.subtitle && <h2>{frontmatter.subtitle}</h2>}
+        </header>
+
+        <div class="content">
+          <div class="metadata">
+            <div class="author">
+              <h5>Written By</h5>
+              {
+                authors.map((author) => (
+                  <a href={Author.url(author)}>{author.data.name}</a>
+                ))
+              }
+            </div>
+            {
+              tags.length && (
+                <div class="tags">
+                  <h5>Tags</h5>
+                  {tags.map((tag) => (
+                    <a href={Tag.url(tag)} class="taglink">
+                      {tag.data.name}
+                    </a>
+                  ))}
+                </div>
+              )
+            }
+          </div>
+          <div class="body">
+            <slot />
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</Layout>

@@ -1,0 +1,20 @@
+---
+import { getLatestPosts } from "@src/Post";
+import Layout from "@layouts/Layout.astro";
+import BlogPosts from "@components/BlogPosts.astro";
+
+
+const latestPosts = await getLatestPosts();
+---
+
+<Layout
+  pageTitle="Home Page"
+  description="This is the home page"
+>
+  <h1>Home Page</h1>
+
+  <BlogPosts posts={latestPosts}>
+    <h2 slot="heading">Latest News</h2>
+  </BlogPosts>
+
+</Layout>

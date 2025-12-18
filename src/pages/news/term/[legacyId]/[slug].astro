@@ -1,0 +1,54 @@
+---
+import { getCollection } from "astro:content";
+import { getPostsByCategory, getPostsByTag } from "@src/Post";
+import * as Category from "@src/Category";
+import * as Tag from "@src/Tag";
+import BlogPosts from "@components/BlogPosts.astro";
+import Layout from "@layouts/Layout.astro";
+
+export async function getStaticPaths() {
+  const legacyTags = await getCollection(
+    Tag.key,
+    (tag) => tag.data.legacyId !== undefined
+  );
+  const legacyCategories = await getCollection(
+    Category.key,
+    (category) => category.data.legacyId !== undefined
+  );
+  return await Promise.all(
+    legacyTags
+      .map(async (tag) => {
+        const posts = await getPostsByTag(tag);
+        return {
+          params: { legacyId: tag.data.legacyId, slug: tag.id },
+          props: {
+            posts,
+            termName: tag.data.name,
+            canonicalUrl: Tag.url(tag),
+          },
+        };
+      })
+      .concat(
+        legacyCategories.map(async (category) => {
+          const posts = await getPostsByCategory(category);
+          return {
+            params: { legacyId: category.data.legacyId, slug: category.id },
+            props: {
+              posts,
+              termName: category.data.name,
+              canonicalUrl: Category.url(category),
+            },
+          };
+        })
+      )
+  );
+}
+
+const { posts, termName, canonicalUrl } = Astro.props;
+---
+
+<Layout pageTitle={termName} canonicalUrl={canonicalUrl}>
+  <BlogPosts posts={posts}>
+    <div class="selectbanner tag-filter">Term: {termName}</div>
+  </BlogPosts>
+</Layout>
