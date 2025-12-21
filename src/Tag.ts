@@ -10,7 +10,7 @@ export type Tag = CollectionEntry<typeof key>;
 export type TagData = InferEntrySchema<typeof key>;
 
 export const collection = defineCollection({
-  loader: file("src/data/tags.csv", {
+  loader: file("src/content/tags.csv", {
     parser: (text) => parseCsv(text, { columns: true, skipEmptyLines: true }),
   }),
   schema: z.object({

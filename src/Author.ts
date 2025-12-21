@@ -10,7 +10,7 @@ export type Author = CollectionEntry<typeof key>;
 export type AuthorData = InferEntrySchema<typeof key>;
 
 export const collection = defineCollection({
-  loader: file("src/data/authors.csv", {
+  loader: file("src/content/authors.csv", {
     parser: (text) => parseCsv(text, { columns: true, skipEmptyLines: true }),
   }),
   schema: z.object({

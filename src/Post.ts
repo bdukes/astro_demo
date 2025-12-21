@@ -10,7 +10,7 @@ export type Post = CollectionEntry<typeof key>;
 export type PostData = InferEntrySchema<typeof key>;
 
 export const collection = defineCollection({
-  loader: glob({ pattern: "**/*.{md,mdx}", base: "./src/blog" }),
+  loader: glob({ pattern: "**/*.{md,mdx}", base: "./src/content/posts" }),
   schema: z.object({
     title: z.string(),
     subtitle: z.string().optional(),

@@ -7,7 +7,7 @@ export type Category = CollectionEntry<typeof key>;
 export type CategoryData = InferEntrySchema<typeof key>;
 
 export const collection = defineCollection({
-  loader: file("src/data/categories.json"),
+  loader: file("src/content/categories.json"),
   schema: z.object({
     legacyId: z.number().optional(),
     slug: z.string(),
