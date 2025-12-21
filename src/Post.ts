@@ -1,5 +1,4 @@
-import { glob } from "astro/loaders";
-import { z, defineCollection, reference, getCollection } from "astro:content";
+import { getCollection } from "astro:content";
 import type { CollectionEntry, InferEntrySchema } from "astro:content";
 import * as Category from "@src/Category";
 import * as Author from "@src/Author";
@@ -8,29 +7,6 @@ import * as Tag from "@src/Tag";
 export const key = "posts";
 export type Post = CollectionEntry<typeof key>;
 export type PostData = InferEntrySchema<typeof key>;
-
-export const collection = defineCollection({
-  loader: glob({ pattern: "**/*.{md,mdx}", base: "./src/content/posts" }),
-  schema: z.object({
-    title: z.string(),
-    subtitle: z.string().optional(),
-    description: z.string().optional(),
-    legacyId: z.number().optional(),
-    category: reference(Category.key).optional(),
-    pubDate: z.date(),
-    authors: z
-      .array(reference(Author.key))
-      .or(reference(Author.key))
-      .transform((authors) => (Array.isArray(authors) ? authors : [authors])),
-    tags: z.array(reference(Tag.key)),
-    cta: z
-      .object({
-        title: z.string(),
-        subtitle: z.string(),
-      })
-      .optional(),
-  }),
-});
 
 export function url(post: Post) {
   return `/posts/${slug(post)}/`;
